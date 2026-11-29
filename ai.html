@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Sunny AI — SunnyClass</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .ai-page{max-width:1050px;margin:0 auto;padding:34px 24px 60px}
+    .ai-back{display:inline-flex;align-items:center;gap:8px;color:#a9c9e9;text-decoration:none;font-size:12px;font-weight:700;margin-bottom:35px}
+    .ai-back:hover{color:#fff}
+    .ai-hero{text-align:center;padding:38px 20px 30px}
+    .ai-mark{width:68px;height:68px;display:grid;place-items:center;margin:0 auto 18px;border:1px solid #416d98;border-radius:21px;background:linear-gradient(145deg,#1d4d78,#172b48);color:#a8d9ff;font-size:34px;box-shadow:0 12px 35px #0004}
+    .ai-hero h1{margin:0;font-size:clamp(30px,5vw,48px);letter-spacing:-1.5px}
+    .ai-hero h1 span{color:#78bdff}
+    .ai-hero p{max-width:590px;margin:13px auto 0;color:#9aabc3;font-size:13px;line-height:1.7}
+    .ai-status{display:inline-flex;align-items:center;gap:7px;margin-top:19px;padding:7px 11px;border:1px solid #6b5732;border-radius:999px;background:#332a1b;color:#f2d49a;font-size:10px;font-weight:800;letter-spacing:.4px}
+    .ai-status i{width:6px;height:6px;border-radius:50%;background:#f0bd62}
+    .ai-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px auto 0;max-width:760px}
+    .ai-mode-card{padding:24px;border:1px solid #2b4563;border-radius:16px;background:linear-gradient(145deg,#172b44,#111e31)}
+    .ai-mode-icon{font-size:27px;margin-bottom:14px}
+    .ai-mode-card h2{margin:0 0 8px;font-size:18px}
+    .ai-mode-card p{margin:0;color:#98abc4;font-size:11px;line-height:1.7}
+    .ai-mode-card ul{padding-left:18px;margin:15px 0 0;color:#c0d0e4;font-size:11px;line-height:2}
+    .ai-note{max-width:760px;margin:18px auto 0;padding:14px 16px;border:1px solid #293f5b;border-radius:12px;background:#101d2e;color:#91a5bf;font-size:11px;line-height:1.65;text-align:center}
+    @media(max-width:620px){.ai-page{padding:20px 15px 40px}.ai-hero{padding:25px 5px}.ai-mode-grid{grid-template-columns:1fr}.ai-mode-card{padding:20px}}
+  </style>
+</head>
+<body>
+  <main class="ai-page">
+    <a class="ai-back" href="index.html">← Back to SunnyClass</a>
+    <section class="ai-hero">
+      <div class="ai-mark" aria-hidden="true">✦</div>
+      <p class="eyebrow">YOUR LEARNING COMPANION</p>
+      <h1>Meet <span>Sunny AI</span></h1>
+      <p>One helpful place for everyday questions and school learning. Choose from a general assistant or a focused tutor for Class 9 and Class 10.</p>
+      <div class="ai-status"><i></i> UNDER DEVELOPMENT</div>
+    </section>
+    <section class="ai-mode-grid" aria-label="Sunny AI modes">
+      <article class="ai-mode-card">
+        <div class="ai-mode-icon" aria-hidden="true">🌐</div>
+        <h2>General AI</h2>
+        <p>Explore ideas, understand topics, get writing help and ask everyday questions.</p>
+        <ul><li>Clear explanations</li><li>Writing and brainstorming</li><li>Language help and translation</li></ul>
+      </article>
+      <article class="ai-mode-card">
+        <div class="ai-mode-icon" aria-hidden="true">🎓</div>
+        <h2>Class 9 &amp; 10 Tutor</h2>
+        <p>Get school-focused help with the subjects and topics covered in your classes.</p>
+        <ul><li>Maths and Science</li><li>English and Hindi</li><li>Social Science and revision</li></ul>
+      </article>
+    </section>
+    <p class="ai-note">Sunny AI is being prepared. The chat service is not connected yet. Your existing SunnyClass library, notices and account features remain unchanged.</p>
+  </main>
+</body>
+</html>
