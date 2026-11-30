@@ -495,7 +495,7 @@ $("folderBrowser").addEventListener("click", event => {
     renderFolderBrowser();
   }
 });
-document.querySelectorAll(".nav-item").forEach(button => button.addEventListener("click", () => {
+document.querySelectorAll(".nav-item[data-filter]").forEach(button => button.addEventListener("click", () => {
   document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
   button.classList.add("active");
   activeFilter = button.dataset.filter;

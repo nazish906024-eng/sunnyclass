@@ -227,3 +227,10 @@ body.modal-open{overflow:hidden}
 @media(max-width:480px){
   .footer-simple{padding-left:16px;padding-right:16px}
 }
+
+
+/* Sunny AI navigation item */
+.ai-nav-item{text-decoration:none;position:relative}
+.ai-nav-item>span:first-child{color:#8cc8ff}
+.ai-nav-badge{margin-left:auto;padding:3px 7px;border:1px solid #416b91;border-radius:999px;background:#183653;color:#a9d8ff;font-size:9px;font-weight:800;letter-spacing:.5px}
+.ai-nav-item:hover .ai-nav-badge{background:#245078}
