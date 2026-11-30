@@ -11,51 +11,228 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <style>
-    .ai-page{max-width:1050px;margin:0 auto;padding:34px 24px 60px}
-    .ai-back{display:inline-flex;align-items:center;gap:8px;color:#a9c9e9;text-decoration:none;font-size:12px;font-weight:700;margin-bottom:35px}
+    .ai-page{width:min(100%,1050px);margin:0 auto;padding:24px 20px 40px;min-height:100vh;display:flex;flex-direction:column}
+    .ai-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .ai-back{color:#a9c9e9;text-decoration:none;font-size:12px;font-weight:700}
     .ai-back:hover{color:#fff}
-    .ai-hero{text-align:center;padding:38px 20px 30px}
-    .ai-mark{width:68px;height:68px;display:grid;place-items:center;margin:0 auto 18px;border:1px solid #416d98;border-radius:21px;background:linear-gradient(145deg,#1d4d78,#172b48);color:#a8d9ff;font-size:34px;box-shadow:0 12px 35px #0004}
-    .ai-hero h1{margin:0;font-size:clamp(30px,5vw,48px);letter-spacing:-1.5px}
+    .ai-account{font-size:11px;color:#9aabc3}
+    .ai-hero{text-align:center;padding:22px 10px 18px}
+    .ai-mark{width:52px;height:52px;display:grid;place-items:center;margin:0 auto 10px;border:1px solid #416d98;border-radius:17px;background:linear-gradient(145deg,#1d4d78,#172b48);color:#a8d9ff;font-size:27px}
+    .ai-hero h1{margin:0;font-size:clamp(27px,4vw,38px);letter-spacing:-1px}
     .ai-hero h1 span{color:#78bdff}
-    .ai-hero p{max-width:590px;margin:13px auto 0;color:#9aabc3;font-size:13px;line-height:1.7}
-    .ai-status{display:inline-flex;align-items:center;gap:7px;margin-top:19px;padding:7px 11px;border:1px solid #6b5732;border-radius:999px;background:#332a1b;color:#f2d49a;font-size:10px;font-weight:800;letter-spacing:.4px}
-    .ai-status i{width:6px;height:6px;border-radius:50%;background:#f0bd62}
-    .ai-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px auto 0;max-width:760px}
-    .ai-mode-card{padding:24px;border:1px solid #2b4563;border-radius:16px;background:linear-gradient(145deg,#172b44,#111e31)}
-    .ai-mode-icon{font-size:27px;margin-bottom:14px}
-    .ai-mode-card h2{margin:0 0 8px;font-size:18px}
-    .ai-mode-card p{margin:0;color:#98abc4;font-size:11px;line-height:1.7}
-    .ai-mode-card ul{padding-left:18px;margin:15px 0 0;color:#c0d0e4;font-size:11px;line-height:2}
-    .ai-note{max-width:760px;margin:18px auto 0;padding:14px 16px;border:1px solid #293f5b;border-radius:12px;background:#101d2e;color:#91a5bf;font-size:11px;line-height:1.65;text-align:center}
-    @media(max-width:620px){.ai-page{padding:20px 15px 40px}.ai-hero{padding:25px 5px}.ai-mode-grid{grid-template-columns:1fr}.ai-mode-card{padding:20px}}
+    .ai-hero p{max-width:600px;margin:8px auto 0;color:#9aabc3;font-size:12px;line-height:1.6}
+    .ai-workspace{display:flex;flex-direction:column;flex:1;min-height:510px;background:#101c2e;border:1px solid #293f5b;border-radius:17px;overflow:hidden;box-shadow:0 18px 50px #0003}
+    .ai-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid #263b56;background:#132239}
+    .ai-modes{display:flex;gap:7px;flex-wrap:wrap}
+    .ai-mode{border:1px solid #34506f;border-radius:9px;background:#172a43;color:#aebfd2;padding:9px 12px;font:700 11px "DM Sans",sans-serif;cursor:pointer}
+    .ai-mode[aria-pressed="true"]{background:#1e4770;border-color:#5797cc;color:#fff}
+    .ai-new{border:1px solid #34506f;border-radius:9px;background:#172a43;color:#c5d8ed;padding:9px 12px;font:700 11px "DM Sans",sans-serif;cursor:pointer}
+    .ai-context{display:flex;gap:9px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #22354e}
+    .ai-context label{display:flex;align-items:center;gap:7px;color:#9fb0c7;font-size:10px;font-weight:700}
+    .ai-context select{height:34px;min-width:130px}
+    .ai-chat{flex:1;min-height:250px;max-height:52vh;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+    .ai-welcome{margin:auto;text-align:center;max-width:440px;color:#91a2ba;font-size:12px;line-height:1.7}
+    .ai-welcome strong{display:block;color:#eaf3ff;font-size:16px;margin-bottom:5px}
+    .ai-message{max-width:min(82%,720px);padding:12px 14px;border-radius:13px;font-size:12px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+    .ai-message.user{align-self:flex-end;background:#1d4770;border:1px solid #356995;color:#f0f7ff;border-bottom-right-radius:4px}
+    .ai-message.assistant{align-self:flex-start;background:#17263b;border:1px solid #2c415c;color:#dce8f8;border-bottom-left-radius:4px}
+    .ai-message .ai-speaker{display:block;margin-bottom:4px;color:#8fc5f4;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+    .ai-compose{padding:13px 15px 15px;border-top:1px solid #263b56;background:#132239}
+    .ai-auth-note{margin:0 0 10px;padding:10px 12px;border:1px solid #5c4d31;border-radius:9px;background:#2c261c;color:#e7d3a8;font-size:11px;line-height:1.6}
+    .ai-auth-note a{color:#9dd2ff;font-weight:700}
+    .ai-input-row{display:flex;align-items:flex-end;gap:9px}
+    .ai-input{flex:1;min-height:48px;max-height:130px;resize:vertical;background:#0d1829;border:1px solid #304764;border-radius:11px;padding:12px;color:#edf3ff;font:12px/1.5 "DM Sans",sans-serif;outline:none}
+    .ai-input:focus{border-color:#5797cc}
+    .ai-input::placeholder{color:#71839d}
+    .ai-send{min-width:86px;min-height:44px;border:0;border-radius:10px;background:linear-gradient(110deg,#4fa8ff,#2878e7);color:white;font:700 11px "DM Sans",sans-serif;cursor:pointer}
+    .ai-send:disabled,.ai-input:disabled{opacity:.5;cursor:not-allowed}
+    .ai-hint{margin:8px 2px 0;color:#71839d;font-size:9px;line-height:1.5}
+    .ai-error{margin:8px 2px 0;color:#ffb5a9;font-size:10px;line-height:1.5}
+    .ai-footer{text-align:center;color:#71839d;font-size:9px;padding:12px 5px 0;line-height:1.6}
+    @media(max-width:600px){.ai-page{padding:16px 10px 24px}.ai-hero{padding:18px 5px 14px}.ai-workspace{min-height:560px}.ai-toolbar{align-items:flex-start}.ai-chat{padding:13px;max-height:55vh}.ai-message{max-width:94%}.ai-new{padding:8px}.ai-input-row{gap:6px}.ai-send{min-width:68px}.ai-context select{min-width:112px}}
   </style>
 </head>
 <body>
   <main class="ai-page">
-    <a class="ai-back" href="index.html">← Back to SunnyClass</a>
+    <div class="ai-top">
+      <a class="ai-back" href="index.html">← Back to SunnyClass</a>
+      <span class="ai-account" id="accountStatus">Checking account…</span>
+    </div>
     <section class="ai-hero">
       <div class="ai-mark" aria-hidden="true">✦</div>
       <p class="eyebrow">YOUR LEARNING COMPANION</p>
       <h1>Meet <span>Sunny AI</span></h1>
-      <p>One helpful place for everyday questions and school learning. Choose from a general assistant or a focused tutor for Class 9 and Class 10.</p>
-      <div class="ai-status"><i></i> UNDER DEVELOPMENT</div>
+      <p>Ask everyday questions or learn step by step with your Class 9 and Class 10 tutor.</p>
     </section>
-    <section class="ai-mode-grid" aria-label="Sunny AI modes">
-      <article class="ai-mode-card">
-        <div class="ai-mode-icon" aria-hidden="true">🌐</div>
-        <h2>General AI</h2>
-        <p>Explore ideas, understand topics, get writing help and ask everyday questions.</p>
-        <ul><li>Clear explanations</li><li>Writing and brainstorming</li><li>Language help and translation</li></ul>
-      </article>
-      <article class="ai-mode-card">
-        <div class="ai-mode-icon" aria-hidden="true">🎓</div>
-        <h2>Class 9 &amp; 10 Tutor</h2>
-        <p>Get school-focused help with the subjects and topics covered in your classes.</p>
-        <ul><li>Maths and Science</li><li>English and Hindi</li><li>Social Science and revision</li></ul>
-      </article>
+    <section class="ai-workspace" aria-label="Sunny AI chat">
+      <div class="ai-toolbar">
+        <div class="ai-modes" role="group" aria-label="Choose AI mode">
+          <button class="ai-mode" id="generalMode" type="button" aria-pressed="true">🌐 General AI</button>
+          <button class="ai-mode" id="tutorMode" type="button" aria-pressed="false">🎓 School Tutor</button>
+        </div>
+        <button class="ai-new" id="newChat" type="button">＋ New chat</button>
+      </div>
+      <div class="ai-context" id="tutorContext" hidden>
+        <label>Class
+          <select id="classSelect"><option>Class 9</option><option>Class 10</option></select>
+        </label>
+        <label>Subject
+          <select id="subjectSelect"><option>Mathematics</option><option>Science</option><option>English</option><option>Hindi</option><option>Social Science</option></select>
+        </label>
+      </div>
+      <div class="ai-chat" id="chatMessages" aria-live="polite" aria-label="Conversation">
+        <div class="ai-welcome" id="welcomeMessage"><strong>What would you like to explore?</strong>Ask a question, get help understanding a topic, or switch to School Tutor for class-based learning.</div>
+      </div>
+      <form class="ai-compose" id="chatForm">
+        <p class="ai-auth-note" id="authNote" hidden>Sign in to SunnyClass before using Sunny AI. <a href="index.html">Go to sign in</a>, then return here.</p>
+        <div class="ai-input-row">
+          <textarea class="ai-input" id="messageInput" rows="2" maxlength="4000" placeholder="Message Sunny AI…" aria-label="Your message" disabled></textarea>
+          <button class="ai-send" id="sendButton" type="submit" disabled>Send ↑</button>
+        </div>
+        <p class="ai-hint">AI can make mistakes. Check important schoolwork with your teacher or textbook. Please don't share passwords or private personal information.</p>
+        <p class="ai-error" id="errorMessage" role="status" hidden></p>
+      </form>
     </section>
-    <p class="ai-note">Sunny AI is being prepared. The chat service is not connected yet. Your existing SunnyClass library, notices and account features remain unchanged.</p>
+    <p class="ai-footer">Sunny AI is powered by OpenAI. Chats are sent to the AI service to generate replies; avoid sharing personal or confidential information.</p>
   </main>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCDWL-pjSpRid_kbafezVpbQfaKrQP1iIw",
+      authDomain: "sunnyclassdrive-58e61.firebaseapp.com",
+      projectId: "sunnyclassdrive-58e61",
+      storageBucket: "sunnyclassdrive-58e61.firebasestorage.app",
+      messagingSenderId: "1063881906992",
+      appId: "1:1063881906992:web:c2bc072c0ea1d7754f06f5",
+      measurementId: "G-KBMG45J2LS"
+    };
+    const API_URL = "https://vwewwowlpaqdtutyniou.supabase.co/functions/v1/sunny-ai";
+    const $ = id => document.getElementById(id);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    let currentUser = null;
+    let mode = "general";
+    let history = [];
+    let busy = false;
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      $("generalMode").setAttribute("aria-pressed", String(mode === "general"));
+      $("tutorMode").setAttribute("aria-pressed", String(mode === "tutor"));
+      $("tutorContext").hidden = mode !== "tutor";
+      $("messageInput").placeholder = mode === "tutor"
+        ? "Ask a question about your class or subject…"
+        : "Ask Sunny AI anything…";
+    }
+    function addMessage(role, content) {
+      const bubble = document.createElement("div");
+      bubble.className = "ai-message " + role;
+      const speaker = document.createElement("span");
+      speaker.className = "ai-speaker";
+      speaker.textContent = role === "user" ? "You" : "Sunny AI";
+      const text = document.createElement("span");
+      text.textContent = content;
+      bubble.append(speaker, text);
+      $("chatMessages").appendChild(bubble);
+      $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+      return bubble;
+    }
+    function showError(message) {
+      $("errorMessage").textContent = message;
+      $("errorMessage").hidden = !message;
+    }
+    function setBusy(value) {
+      busy = value;
+      $("sendButton").disabled = value || !currentUser;
+      $("messageInput").disabled = value || !currentUser;
+      $("generalMode").disabled = value;
+      $("tutorMode").disabled = value;
+      $("newChat").disabled = value;
+      $("classSelect").disabled = value;
+      $("subjectSelect").disabled = value;
+      $("sendButton").textContent = value ? "Thinking…" : "Send ↑";
+    }
+    function clearChat() {
+      history = [];
+      $("chatMessages").replaceChildren();
+      const welcome = document.createElement("div");
+      welcome.className = "ai-welcome";
+      const heading = document.createElement("strong");
+      heading.textContent = mode === "tutor" ? "Let's learn together." : "What would you like to explore?";
+      const description = document.createElement("span");
+      description.textContent = mode === "tutor"
+        ? "Ask about a topic, a homework question, or request a short practice quiz."
+        : "Ask a question, explore an idea, or get help with writing and language.";
+      welcome.append(heading, description);
+      $("chatMessages").appendChild(welcome);
+      showError("");
+      $("messageInput").focus();
+    }
+    $("generalMode").addEventListener("click", () => { setMode("general"); clearChat(); });
+    $("tutorMode").addEventListener("click", () => { setMode("tutor"); clearChat(); });
+    $("newChat").addEventListener("click", clearChat);
+
+    onAuthStateChanged(auth, user => {
+      currentUser = user;
+      $("accountStatus").textContent = user ? "Signed in" : "Sign-in required";
+      $("authNote").hidden = !!user;
+      $("messageInput").disabled = !user || busy;
+      $("sendButton").disabled = !user || busy;
+    });
+
+    $("chatForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (busy) return;
+      if (!currentUser) {
+        $("authNote").hidden = false;
+        return;
+      }
+      const prompt = $("messageInput").value.trim();
+      if (!prompt) return;
+      if (prompt.length > 4000) return showError("Please keep your message under 4,000 characters.");
+      $("messageInput").value = "";
+      $("welcomeMessage")?.remove();
+      history.push({ role: "user", content: prompt });
+      history = history.slice(-12);
+      addMessage("user", prompt);
+      showError("");
+      setBusy(true);
+      const thinking = addMessage("assistant", "Thinking…");
+      try {
+        const token = await currentUser.getIdToken();
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode,
+            className: mode === "tutor" ? $("classSelect").value : null,
+            subject: mode === "tutor" ? $("subjectSelect").value : null,
+            messages: history
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "Sunny AI couldn't respond. Please try again.");
+        if (typeof result.reply !== "string" || !result.reply.trim()) throw new Error("Sunny AI returned an empty reply. Please try again.");
+        thinking.remove();
+        history.push({ role: "assistant", content: result.reply });
+        history = history.slice(-12);
+        addMessage("assistant", result.reply);
+      } catch (error) {
+        thinking.remove();
+        showError(error.message || "Connection problem. Please try again.");
+      } finally {
+        setBusy(false);
+        $("messageInput").focus();
+      }
+    });
+    $("messageInput").addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        $("chatForm").requestSubmit();
+      }
+    });
+  </script>
 </body>
 </html>
