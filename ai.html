@@ -147,6 +147,11 @@
       busy = value;
       $("sendButton").disabled = value || !currentUser;
       $("messageInput").disabled = value || !currentUser;
+      $("generalMode").disabled = value;
+      $("tutorMode").disabled = value;
+      $("newChat").disabled = value;
+      $("classSelect").disabled = value;
+      $("subjectSelect").disabled = value;
       $("sendButton").textContent = value ? "Thinking…" : "Send ↑";
     }
     function clearChat() {
