@@ -155,12 +155,13 @@ function renderFolderBrowser() {
     browser.innerHTML = `
       <div class="folder-browser-heading"><button class="folder-back-btn" type="button" data-folder-back="subjects">← ${safeText(selectedLibraryClass)} subjects</button><p class="eyebrow">OPEN FOLDER</p><h2>${safeText(selectedLibraryClass)} / ${safeText(selectedLibrarySubject)}</h2></div>`;
   }
-  if (filesSection) filesSection.hidden = !selectedLibrarySubject;
+  if (filesSection) filesSection.hidden = !selectedLibrarySubject && !$("searchInput").value.trim();
 }
 
 function renderFiles() {
   renderFolderBrowser();
-  if (!selectedLibrarySubject) {
+  const search = $("searchInput").value.trim().toLowerCase();
+  if (!selectedLibrarySubject && !search) {
     $("totalFiles").textContent = allFiles.length;
     $("totalPpt").textContent = allFiles.filter(f => category(f) === "PPT").length;
     $("totalDocs").textContent = allFiles.filter(f => ["PDF","DOC"].includes(category(f))).length;
@@ -168,9 +169,9 @@ function renderFiles() {
     $("favouriteCount").textContent = favouriteIds.size;
     return;
   }
-  const search = $("searchInput").value.trim().toLowerCase();
-  const selectedClass = selectedLibraryClass || "all";
-  const selectedSubject = selectedLibrarySubject || "all";
+  const globalSearch = !selectedLibrarySubject && !!search;
+  const selectedClass = globalSearch ? "all" : (selectedLibraryClass || "all");
+  const selectedSubject = globalSearch ? "all" : (selectedLibrarySubject || "all");
   let shown = allFiles.filter(file => {
     if (selectedClass !== "all" && file.className !== selectedClass) return false;
     if (selectedSubject !== "all" && file.subject !== selectedSubject) return false;
@@ -194,7 +195,7 @@ function renderFiles() {
   $("totalDocs").textContent = allFiles.filter(f => ["PDF","DOC"].includes(category(f))).length;
   $("allCount").textContent = allFiles.length;
   $("favouriteCount").textContent = favouriteIds.size;
-  $("filesHeading").textContent = selectedLibrarySubject ? `${selectedLibraryClass} / ${selectedLibrarySubject} files` : "Files";
+  $("filesHeading").textContent = globalSearch ? `Search results for “${$("searchInput").value.trim()}”` : `${selectedLibraryClass} / ${selectedLibrarySubject} files`;
   fileList.classList.toggle("grid-view", viewMode === "grid");
   fileList.parentElement.classList.toggle("grid-mode", viewMode === "grid");
 

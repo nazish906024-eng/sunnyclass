@@ -33,7 +33,7 @@
         <button class="nav-item" data-filter="DOC"><span>▤</span> Documents</button>
         <button class="nav-item" data-filter="IMAGE"><span>▧</span> Images</button>
         <button class="nav-item" data-filter="FAVOURITES"><span>☆</span> Favourites <span class="nav-count" id="favouriteCount">0</span></button>
-        <a class="nav-item ai-nav-item" href="ai.html"><span aria-hidden="true">✦</span> Sunny AI <span class="ai-nav-badge">NEW</span></a>
+        
         <div class="sidebar-bottom">
           <div class="storage-card">
             <div class="storage-icon">☁</div>
@@ -62,6 +62,11 @@
             <p class="subtitle">Upload at Home | Learn in School</p>
           </div>
           <button class="primary-btn" id="uploadTopBtn"><span>＋</span> Upload files</button>
+        </section>
+
+        <section class="global-search-bar" aria-label="Search school files">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search files by name..." autocomplete="off" /></label>
+          <p>Search across Class 9 and Class 10 files.</p>
         </section>
 
         <section class="notice-board">
@@ -105,7 +110,6 @@
           <div class="section-heading">
             <div><p class="eyebrow">LIBRARY</p><h2 id="filesHeading">Recent files</h2></div>
             <div class="file-tools">
-              <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search files..." /></label>
               <button class="view-toggle" id="viewToggle" type="button" aria-label="Switch to grid view" title="Switch view">▦</button>
               <select id="sortSelect" aria-label="Sort files">
                 <option value="newest">Newest first</option>
