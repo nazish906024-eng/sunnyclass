@@ -672,25 +672,38 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   });
 }
 
-// Keep the intro visible until its logo has loaded, then show it before fading to the workspace.
+// Play the brand intro only once in this browser tab's session.
 const brandIntro = $("brandIntro");
 if (brandIntro) {
-  const introLogo = brandIntro.querySelector("img");
-  let introStarted = false;
-  const showWorkspace = () => {
-    if (introStarted) return;
-    introStarted = true;
-    window.setTimeout(() => {
-      brandIntro.classList.add("is-leaving");
-      window.setTimeout(() => brandIntro.remove(), 650);
-    }, 1800);
-  };
-  if (introLogo && introLogo.complete && introLogo.naturalWidth > 0) showWorkspace();
-  else if (introLogo) {
-    introLogo.addEventListener("load", showWorkspace, { once: true });
-    introLogo.addEventListener("error", showWorkspace, { once: true });
-    window.setTimeout(showWorkspace, 4000);
-  } else showWorkspace();
+  let shouldPlayIntro = true;
+  try {
+    shouldPlayIntro = sessionStorage.getItem("sunnyclassIntroPlayed") !== "1";
+    if (shouldPlayIntro) sessionStorage.setItem("sunnyclassIntroPlayed", "1");
+  } catch (error) {
+    console.warn("SunnyClass intro session state could not be saved:", error);
+  }
+
+  // On Back/Forward navigation or refresh, remove the intro before it can flash.
+  if (!shouldPlayIntro) {
+    brandIntro.remove();
+  } else {
+    const introLogo = brandIntro.querySelector("img");
+    let introStarted = false;
+    const showWorkspace = () => {
+      if (introStarted) return;
+      introStarted = true;
+      window.setTimeout(() => {
+        brandIntro.classList.add("is-leaving");
+        window.setTimeout(() => brandIntro.remove(), 650);
+      }, 1800);
+    };
+    if (introLogo && introLogo.complete && introLogo.naturalWidth > 0) showWorkspace();
+    else if (introLogo) {
+      introLogo.addEventListener("load", showWorkspace, { once: true });
+      introLogo.addEventListener("error", showWorkspace, { once: true });
+      window.setTimeout(showWorkspace, 4000);
+    } else showWorkspace();
+  }
 }
 
 connectFirebase();
