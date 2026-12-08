@@ -17,7 +17,7 @@ serve(async (req) => {
     const apiKey = Deno.env.get("FIREBASE_WEB_API_KEY");
     const url = Deno.env.get("SUPABASE_URL");
     const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    const adminUid = Deno.env.get("ADMIN_FIREBASE_UID") || "";
+    const adminUids = (Deno.env.get("ADMIN_FIREBASE_UIDS") || Deno.env.get("ADMIN_FIREBASE_UID") || "").split(",").map((uid) => uid.trim()).filter(Boolean);
     if (!apiKey || !url || !service) {
       return Response.json({ error: "Rename service is not configured." }, { status: 500, headers: cors });
     }
@@ -46,7 +46,7 @@ serve(async (req) => {
     const record = await fetch(documentUrl, { headers: { "Authorization": "Bearer " + token } });
     if (!record.ok) return Response.json({ error: "File record not found or access denied." }, { status: 404, headers: cors });
     const fields = (await record.json()).fields || {};
-    const isAdmin = !!adminUid && user.localId === adminUid;
+    const isAdmin = adminUids.includes(user.localId);
     if (fields.uploadedBy?.stringValue !== user.localId && !isAdmin) {
       return Response.json({ error: "You do not have permission to rename this file." }, { status: 403, headers: cors });
     }
