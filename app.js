@@ -39,7 +39,14 @@ const EDGE_UPLOAD_URL = SUPABASE_URL + "/functions/v1/upload-file";
 const EDGE_DELETE_URL = SUPABASE_URL + "/functions/v1/delete-file";
 const EDGE_RENAME_URL = SUPABASE_URL + "/functions/v1/rename-file";
 // Replace this with your Firebase Authentication UID to enable admin controls.
-const ADMIN_FIREBASE_UID = "PzIm63AR4yZg3yqB5RjecaJ5D4J2";
+const ADMIN_FIREBASE_UIDS = new Set([
+  "PzIm63AR4yZg3yqB5RjecaJ5D4J2",
+  "QWd1iO1NmOeN3SuWwYEXiGrsZqC3",
+  "iTiM8SRYz3OIvNJURoo3QkiuLrr1"
+]);
+function isAdmin(user = currentUser) {
+  return !!user && ADMIN_FIREBASE_UIDS.has(user.uid);
+}
 
 function toast(message) {
   toastEl.textContent = message;
@@ -209,7 +216,7 @@ function renderFiles() {
     const icon = type === "PDF" ? "PDF" : type === "PPT" ? "PPT" : type === "DOC" ? "DOC" : type === "IMAGE" ? "IMG" : "FILE";
     const fav = favouriteIds.has(file.id);
     const isOwner = !!currentUser && file.uploadedBy === currentUser.uid;
-    const isAdmin = !!currentUser && ADMIN_FIREBASE_UID !== "SET_ADMIN_UID_HERE" && currentUser.uid === ADMIN_FIREBASE_UID;
+    const isAdmin = isAdmin();
     const canManage = isOwner || isAdmin;
     return `<div class="file-row">
       <div class="file-name"><div class="file-symbol ${iconClass}">${icon}</div><div style="min-width:0"><strong title="${safeText(file.name)}">${safeText(file.name)}</strong><small>${safeText(file.className || "Unsorted")} · ${safeText(file.subject || "No subject")} · ${safeText(file.originalName || file.name)}</small></div></div>
@@ -275,7 +282,7 @@ async function handleFiles(files) {
 function renderNotices() {
   const list = $("noticeList");
   if (!list) return;
-  const isAdmin = !!currentUser && currentUser.uid === ADMIN_FIREBASE_UID;
+  const isAdmin = isAdmin();
   if (!allNotices.length) {
     list.innerHTML = '<p class="notice-empty">No announcements yet.</p>';
     return;
@@ -361,7 +368,7 @@ function connectFirebase() {
     installAuthUI();
     onAuthStateChanged(auth, user => {
       currentUser = user;
-      const isAdmin = !!user && user.uid === ADMIN_FIREBASE_UID;
+      const isAdmin = isAdmin(user);
       $("postNoticeBtn").hidden = !isAdmin;
       const panel = $("authPanel");
       if (user) {
@@ -404,7 +411,7 @@ function closeNoticeForm() {
 }
 
 $("postNoticeBtn").addEventListener("click", () => {
-  if (!currentUser || currentUser.uid !== ADMIN_FIREBASE_UID) return toast("Admin access required.");
+  if (!isAdmin()) return toast("Admin access required.");
   $("noticeFormModal").hidden = false;
   document.body.classList.add("modal-open");
   $("noticeTitle").focus();
@@ -417,7 +424,7 @@ $("noticeFormModal").addEventListener("click", event => {
 });
 $("noticeForm").addEventListener("submit", async event => {
   event.preventDefault();
-  if (!currentUser || currentUser.uid !== ADMIN_FIREBASE_UID) return toast("Admin access required.");
+  if (!isAdmin()) return toast("Admin access required.");
   const title = $("noticeTitle").value.trim();
   const message = $("noticeMessage").value.trim();
   if (!title || !message) return toast("Enter both a title and message.");
@@ -441,7 +448,7 @@ document.addEventListener("keydown", event => {
 $("noticeList").addEventListener("click", async event => {
   const button = event.target.closest("[data-delete-notice]");
   if (!button) return;
-  if (!currentUser || currentUser.uid !== ADMIN_FIREBASE_UID) return toast("Admin access required.");
+  if (!isAdmin()) return toast("Admin access required.");
   if (!window.confirm("Delete this announcement?")) return;
   try { await deleteDoc(doc(db, "notices", button.dataset.deleteNotice)); toast("Announcement deleted."); }
   catch (error) { console.error(error); toast("Could not delete announcement."); }
@@ -515,7 +522,7 @@ fileList.addEventListener("click", async event => {
   const renameButton = event.target.closest("[data-rename]");
   if (renameButton) {
     const file = allFiles.find(item => item.id === renameButton.dataset.rename);
-    const isAdmin = !!currentUser && ADMIN_FIREBASE_UID !== "SET_ADMIN_UID_HERE" && currentUser.uid === ADMIN_FIREBASE_UID;
+    const isAdmin = isAdmin();
     if (!file || !currentUser || (file.uploadedBy !== currentUser.uid && !isAdmin)) return toast("You do not have permission to rename this file.");
     const entered = window.prompt("Enter a new file name:", file.name);
     if (entered === null) return;
@@ -545,7 +552,7 @@ fileList.addEventListener("click", async event => {
   const deleteButton = event.target.closest("[data-delete]");
   if (deleteButton) {
     const file = allFiles.find(item => item.id === deleteButton.dataset.delete);
-    const isAdmin = !!currentUser && ADMIN_FIREBASE_UID !== "SET_ADMIN_UID_HERE" && currentUser.uid === ADMIN_FIREBASE_UID;
+    const isAdmin = isAdmin();
     if (!file || !currentUser || (file.uploadedBy !== currentUser.uid && !isAdmin)) return toast("You do not have permission to delete this file.");
     if (!window.confirm('Delete "' + file.name + '" permanently? This cannot be undone.')) return;
     deleteButton.disabled = true;
