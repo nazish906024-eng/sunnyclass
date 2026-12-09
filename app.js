@@ -162,13 +162,13 @@ function renderFolderBrowser() {
     browser.innerHTML = `
       <div class="folder-browser-heading"><button class="folder-back-btn" type="button" data-folder-back="subjects">← ${safeText(selectedLibraryClass)} subjects</button><p class="eyebrow">OPEN FOLDER</p><h2>${safeText(selectedLibraryClass)} / ${safeText(selectedLibrarySubject)}</h2></div>`;
   }
-  if (filesSection) filesSection.hidden = !selectedLibrarySubject && !$("searchInput").value.trim();
+  if (filesSection) filesSection.hidden = !selectedLibrarySubject && !$("searchInput").value.trim() && activeFilter === "all";
 }
 
 function renderFiles() {
   renderFolderBrowser();
   const search = $("searchInput").value.trim().toLowerCase();
-  if (!selectedLibrarySubject && !search) {
+  if (!selectedLibrarySubject && !search && activeFilter === "all") {
     $("totalFiles").textContent = allFiles.length;
     $("totalPpt").textContent = allFiles.filter(f => category(f) === "PPT").length;
     $("totalDocs").textContent = allFiles.filter(f => ["PDF","DOC"].includes(category(f))).length;
@@ -177,8 +177,9 @@ function renderFiles() {
     return;
   }
   const globalSearch = !selectedLibrarySubject && !!search;
-  const selectedClass = globalSearch ? "all" : (selectedLibraryClass || "all");
-  const selectedSubject = globalSearch ? "all" : (selectedLibrarySubject || "all");
+  const globalView = !selectedLibrarySubject && !selectedLibraryClass && (!!search || activeFilter !== "all");
+  const selectedClass = globalView ? "all" : (selectedLibraryClass || "all");
+  const selectedSubject = globalView ? "all" : (selectedLibrarySubject || "all");
   let shown = allFiles.filter(file => {
     if (selectedClass !== "all" && file.className !== selectedClass) return false;
     if (selectedSubject !== "all" && file.subject !== selectedSubject) return false;
@@ -202,7 +203,7 @@ function renderFiles() {
   $("totalDocs").textContent = allFiles.filter(f => ["PDF","DOC"].includes(category(f))).length;
   $("allCount").textContent = allFiles.length;
   $("favouriteCount").textContent = favouriteIds.size;
-  $("filesHeading").textContent = globalSearch ? `Search results for “${$("searchInput").value.trim()}”` : `${selectedLibraryClass} / ${selectedLibrarySubject} files`;
+  $("filesHeading").textContent = globalSearch ? `Search results for “${$("searchInput").value.trim()}”` : activeFilter === "FAVOURITES" ? "Favourite files" : activeFilter !== "all" ? `${activeFilter} files` : `${selectedLibraryClass} / ${selectedLibrarySubject} files`;
   fileList.classList.toggle("grid-view", viewMode === "grid");
   fileList.parentElement.classList.toggle("grid-mode", viewMode === "grid");
 
@@ -380,6 +381,8 @@ function connectFirebase() {
         $("uploadTopBtn").hidden = true;
         $("showAuthBtn").addEventListener("click", () => { $("authForm").hidden = false; });
       }
+      renderFiles();
+      renderNotices();
     });
     const noticesQuery = query(collection(db, "notices"), orderBy("createdAt", "desc"));
     onSnapshot(noticesQuery, snapshot => {
@@ -513,9 +516,8 @@ document.querySelectorAll(".nav-item[data-filter]").forEach(button => button.add
     selectedLibrarySubject = "";
     $("searchInput").value = "";
     renderFolderBrowser();
-  } else if (selectedLibrarySubject) {
-    renderFiles();
   }
+  renderFiles();
   $("sidebar").classList.remove("open");
 }));
 fileList.addEventListener("click", async event => {
