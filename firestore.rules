@@ -32,7 +32,7 @@ service cloud.firestore {
         && request.resource.data.storagePath is string
         && request.resource.data.downloadURL is string;
       allow delete: if request.auth != null
-        && (resource.data.uploadedBy == request.auth.uid || request.auth.uid == 'PzIm63AR4yZg3yqB5RjecaJ5D4J2');
+        && (resource.data.uploadedBy == request.auth.uid || isSunnyClassAdmin());
     }
     match /notices/{noticeId} {
       allow read: if true;
