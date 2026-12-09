@@ -73,31 +73,6 @@ supabase functions deploy delete-file --no-verify-jwt
 
 The GitHub Pages website update does not automatically publish Firestore rules or deploy Supabase Edge Functions. Those are separate services and must be updated in their respective dashboards/CLI.
 
-## 8. Sunny AI (OpenAI) setup
-Sunny AI uses the OpenAI Responses API from a Supabase Edge Function. The browser never receives the OpenAI API key. The chat requires an existing Firebase sign-in.
+## 8. Current website features
 
-### Apply the usage-limit database setup
-In Supabase Dashboard → SQL Editor, open a new query, paste the complete contents of `supabase/migrations/20261130000000_ai_rate_limits.sql`, and run it. This creates a private usage table and an atomic limit of 30 AI messages per signed-in user per UTC day. The table is not readable by website visitors.
-
-### Configure Supabase Edge Function secrets
-In Supabase Dashboard → Edge Functions → Secrets, add:
-- `OPENAI_API_KEY`: the OpenAI API key created by the adult site administrator.
-- `OPENAI_MODEL`: optional; defaults to `gpt-5.5`.
-- `ALLOWED_ORIGINS`: comma-separated exact website origins, with no trailing slash. Include the production SunnyClass URL and the exact Netlify deploy-preview URL shown for the AI chat pull request.
-- Keep the existing `FIREBASE_WEB_API_KEY`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY` secrets already used by the other SunnyClass functions.
-
-Never put the OpenAI key or Supabase service-role key in `ai.html`, `app.js`, GitHub, or a public message. Do not share either key in chat. An adult administrator should manage the API account, spending limits, and secret configuration.
-
-### Deploy the new function when approved
-The function source is `supabase/functions/sunny-ai/index.ts`. Deploy it with Supabase JWT verification OFF because it verifies the Firebase ID token itself:
-```bash
-supabase functions deploy sunny-ai --no-verify-jwt
-```
-The SQL setup and function deployment are separate from publishing the website. The AI page will show a setup message until both are configured.
-
-### Sunny AI behavior
-- General AI and Class 9/10 Tutor (Mathematics, Science, English, Hindi, Social Science).
-- Requires a Firebase-signed-in user.
-- Limits each user to 30 requests per UTC day.
-- Sends at most 12 recent chat messages per request and does not store OpenAI Responses API conversation state.
-- The site displays a reminder not to share private information.
+Sunny AI has been retired from the public website. The main page provides global file search and the class/subject library browser.
