@@ -55,21 +55,23 @@ Also publish the updated `firestore.rules` in Firebase Console → Firestore Dat
 
 
 ## 7. Rename files and administrator access
-The repository includes a `rename-file` Edge Function. It copies the object to a new Storage path, updates the Firestore metadata, then removes the old object. Deploy it with Verify JWT OFF, just like the other functions.
 
-Set `ADMIN_FIREBASE_UID` in Supabase Edge Function Secrets to the administrator's Firebase Authentication UID. Replace `PzIm63AR4yZg3yqB5RjecaJ5D4J2` in both `app.js` and `firestore.rules` with that same UID. Then publish `firestore.rules` in Firebase Console. The UID is an identifier, not a password; never put any service-role key in website code.
+The website and Firestore rules recognize these three Firebase Authentication UIDs as SunnyClass administrators:
+- `PzIm63AR4yZg3yqB5RjecaJ5D4J2`
+- `QWd1iO1NmOeN3SuWwYEXiGrsZqC3`
+- `iTiM8SRYz3OIvNJURoo3QkiuLrr1`
 
-The administrator will see Rename and Delete controls on every file. Other signed-in users can manage only files they uploaded. The Edge Functions independently check the administrator UID, so changing the browser-side value alone does not grant admin permissions.
+Publish the current contents of `firestore.rules` in Firebase Console → Firestore Database → Rules. This is required for all three administrators to manage other users' files and notices, and for Sanskrit uploads to be accepted.
 
-Deploy:
+In Supabase Dashboard → Edge Functions → Secrets, set `ADMIN_FIREBASE_UIDS` to the three UIDs above, separated by commas (no spaces are required). The `delete-file` and `rename-file` functions use this server-side list independently of the website. Keep the existing Firebase and Supabase service secrets private.
+
+Deploy both functions with Verify JWT OFF:
 ```bash
 supabase functions deploy rename-file --no-verify-jwt
 supabase functions deploy delete-file --no-verify-jwt
 ```
 
-
-Admin Firebase Auth UID configured in the app and Firestore rules: `PzIm63AR4yZg3yqB5RjecaJ5D4J2`. Also add this exact value as the Supabase Edge Function secret named `ADMIN_FIREBASE_UID`.
-
+The GitHub Pages website update does not automatically publish Firestore rules or deploy Supabase Edge Functions. Those are separate services and must be updated in their respective dashboards/CLI.
 
 ## 8. Sunny AI (OpenAI) setup
 Sunny AI uses the OpenAI Responses API from a Supabase Edge Function. The browser never receives the OpenAI API key. The chat requires an existing Firebase sign-in.
