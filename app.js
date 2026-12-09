@@ -216,8 +216,8 @@ function renderFiles() {
     const icon = type === "PDF" ? "PDF" : type === "PPT" ? "PPT" : type === "DOC" ? "DOC" : type === "IMAGE" ? "IMG" : "FILE";
     const fav = favouriteIds.has(file.id);
     const isOwner = !!currentUser && file.uploadedBy === currentUser.uid;
-    const isAdmin = isAdmin();
-    const canManage = isOwner || isAdmin;
+    const adminUser = isAdmin();
+    const canManage = isOwner || adminUser;
     return `<div class="file-row">
       <div class="file-name"><div class="file-symbol ${iconClass}">${icon}</div><div style="min-width:0"><strong title="${safeText(file.name)}">${safeText(file.name)}</strong><small>${safeText(file.className || "Unsorted")} · ${safeText(file.subject || "No subject")} · ${safeText(file.originalName || file.name)}</small></div></div>
       <div class="file-meta"><span class="type-tag">${type}</span></div>
@@ -282,7 +282,7 @@ async function handleFiles(files) {
 function renderNotices() {
   const list = $("noticeList");
   if (!list) return;
-  const isAdmin = isAdmin();
+  const adminUser = isAdmin();
   if (!allNotices.length) {
     list.innerHTML = '<p class="notice-empty">No announcements yet.</p>';
     return;
@@ -290,7 +290,7 @@ function renderNotices() {
   list.innerHTML = allNotices.map(notice => `
     <article class="notice-card">
       <div><strong>${safeText(notice.title || "Announcement")}</strong><p>${safeText(notice.message || "")}</p><small>${formatDate(notice.createdAt)}</small></div>
-      ${isAdmin ? `<button type="button" class="row-action" data-delete-notice="${safeText(notice.id)}" aria-label="Delete announcement">×</button>` : ""}
+      ${adminUser ? `<button type="button" class="row-action" data-delete-notice="${safeText(notice.id)}" aria-label="Delete announcement">×</button>` : ""}
     </article>`).join("");
 }
 function installAuthUI() {
@@ -368,8 +368,8 @@ function connectFirebase() {
     installAuthUI();
     onAuthStateChanged(auth, user => {
       currentUser = user;
-      const isAdmin = isAdmin(user);
-      $("postNoticeBtn").hidden = !isAdmin;
+      const adminUser = isAdmin(user);
+      $("postNoticeBtn").hidden = !adminUser;
       const panel = $("authPanel");
       if (user) {
         panel.innerHTML = '<div class="auth-status">Signed in as <strong>' + safeText(user.displayName || user.email || user.phoneNumber || "Uploader") + '</strong><button class="auth-action" id="signOutBtn">Sign out</button></div>';
@@ -522,8 +522,8 @@ fileList.addEventListener("click", async event => {
   const renameButton = event.target.closest("[data-rename]");
   if (renameButton) {
     const file = allFiles.find(item => item.id === renameButton.dataset.rename);
-    const isAdmin = isAdmin();
-    if (!file || !currentUser || (file.uploadedBy !== currentUser.uid && !isAdmin)) return toast("You do not have permission to rename this file.");
+    const adminUser = isAdmin();
+    if (!file || !currentUser || (file.uploadedBy !== currentUser.uid && !adminUser)) return toast("You do not have permission to rename this file.");
     const entered = window.prompt("Enter a new file name:", file.name);
     if (entered === null) return;
     const newName = entered.trim();
@@ -552,8 +552,8 @@ fileList.addEventListener("click", async event => {
   const deleteButton = event.target.closest("[data-delete]");
   if (deleteButton) {
     const file = allFiles.find(item => item.id === deleteButton.dataset.delete);
-    const isAdmin = isAdmin();
-    if (!file || !currentUser || (file.uploadedBy !== currentUser.uid && !isAdmin)) return toast("You do not have permission to delete this file.");
+    const adminUser = isAdmin();
+    if (!file || !currentUser || (file.uploadedBy !== currentUser.uid && !adminUser)) return toast("You do not have permission to delete this file.");
     if (!window.confirm('Delete "' + file.name + '" permanently? This cannot be undone.')) return;
     deleteButton.disabled = true;
     try {
