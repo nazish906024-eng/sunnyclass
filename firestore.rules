@@ -1,13 +1,14 @@
 rules_version = '2';
-function isSunnyClassAdmin() {
-  return request.auth != null && request.auth.uid in [
-    'PzIm63AR4yZg3yqB5RjecaJ5D4J2',
-    'QWd1iO1NmOeN3SuWwYEXiGrsZqC3',
-    'iTiM8SRYz3OIvNJURoo3QkiuLrr1'
-  ];
-}
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isSunnyClassAdmin() {
+      return request.auth != null && request.auth.uid in [
+        'PzIm63AR4yZg3yqB5RjecaJ5D4J2',
+        'QWd1iO1NmOeN3SuWwYEXiGrsZqC3',
+        'iTiM8SRYz3OIvNJURoo3QkiuLrr1'
+      ];
+    }
+    
     match /schoolFiles/{fileId} {
       allow read: if true;
       allow create: if request.auth != null
