@@ -46,6 +46,21 @@
       </aside>
 
       <main class="main-content">
+        <section class="board-countdown" aria-label="CBSE Class 10 board exam countdown">
+          <div class="board-countdown-heading">
+            <div>
+              <p class="board-countdown-kicker">EXAM COUNTDOWN</p>
+              <h2>CBSE CLASS 10 BOARD EXAM</h2>
+            </div>
+            <time datetime="2027-02-17">17 FEBRUARY 2027</time>
+          </div>
+          <div class="board-countdown-units" id="boardCountdown" aria-live="off">
+            <div class="board-countdown-unit"><strong id="examDays">000</strong><span>DAYS</span></div>
+            <div class="board-countdown-unit"><strong id="examHours">00</strong><span>HOURS</span></div>
+            <div class="board-countdown-unit"><strong id="examMinutes">00</strong><span>MINUTES</span></div>
+            <div class="board-countdown-unit"><strong id="examSeconds">00</strong><span>SECONDS</span></div>
+          </div>
+        </section>
         <header class="topbar">
           <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
           <div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumbName">All files</b></div>
@@ -177,6 +192,34 @@
       <p id="progressDetail">Please keep this page open.</p>
     </div>
 
+    <script>
+      (() => {
+        const examDate = new Date("2027-02-17T00:00:00+05:30").getTime();
+        const fields = {
+          days: document.getElementById("examDays"),
+          hours: document.getElementById("examHours"),
+          minutes: document.getElementById("examMinutes"),
+          seconds: document.getElementById("examSeconds")
+        };
+
+        function updateBoardCountdown() {
+          const remaining = Math.max(0, examDate - Date.now());
+          const totalSeconds = Math.floor(remaining / 1000);
+          const days = Math.floor(totalSeconds / 86400);
+          const hours = Math.floor((totalSeconds % 86400) / 3600);
+          const minutes = Math.floor((totalSeconds % 3600) / 60);
+          const seconds = totalSeconds % 60;
+
+          fields.days.textContent = String(days).padStart(3, "0");
+          fields.hours.textContent = String(hours).padStart(2, "0");
+          fields.minutes.textContent = String(minutes).padStart(2, "0");
+          fields.seconds.textContent = String(seconds).padStart(2, "0");
+        }
+
+        updateBoardCountdown();
+        window.setInterval(updateBoardCountdown, 1000);
+      })();
+    </script>
     <script type="module" src="app.js"></script>
   </body>
   </html>
